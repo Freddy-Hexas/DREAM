@@ -1,0 +1,31 @@
+{
+  "best": {
+    "weights": "0.150,0.050,0.000,0.200,0.600,0.000",
+    "threshold": 0.49000000953674316,
+    "accuracy": 0.7508333333333334,
+    "balanced_accuracy": 0.7508333333333334,
+    "objective": "topk",
+    "sources": "predictions_eegnet.npz,predictions_eegnet_mmd.npz,predictions_riemannian.npz,predictions_modma_softgate.npz,predictions_disease_aware_ensemble.npz,predictions_disease_pairwise.npz"
+  },
+  "balanced_oof_top20_metrics": {
+    "accuracy": 0.7508333333333334,
+    "balanced_accuracy": 0.7508333333333334,
+    "tp": 901.0,
+    "tn": 901.0,
+    "fp": 299.0,
+    "fn": 299.0
+  },
+  "objective": "topk",
+  "sources": [
+    "predictions_eegnet.npz",
+    "predictions_eegnet_mmd.npz",
+    "predictions_riemannian.npz",
+    "predictions_modma_softgate.npz",
+    "predictions_disease_aware_ensemble.npz",
+    "predictions_disease_pairwise.npz"
+  ],
+  "public_positive_count": 41,
+  "public_neutral_count": 39,
+  "balanced_public_positive_count": 40,
+  "balanced_public_neutral_count": 40
+}

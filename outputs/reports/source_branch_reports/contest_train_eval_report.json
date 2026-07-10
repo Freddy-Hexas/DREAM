@@ -1,0 +1,34 @@
+{
+  "model_path": "A:\\emotion-eeg-main\\SEED_train\\outputs\\seed_raw_bandpower_logistic.npz",
+  "contest_root": "A:\\emotion-eeg-main\\赛题四数据集及说明文档",
+  "n_trials": 2400,
+  "n_windows": 24000,
+  "window_metrics": {
+    "accuracy": 0.5465833333333333,
+    "balanced_accuracy": 0.5465833333333333,
+    "tp": 1628.0,
+    "tn": 11490.0,
+    "fp": 510.0,
+    "fn": 10372.0,
+    "mean_prob": 0.14714299142360687
+  },
+  "trial_metrics": {
+    "accuracy": 0.54,
+    "balanced_accuracy": 0.54,
+    "tp": 125.0,
+    "tn": 1171.0,
+    "fp": 29.0,
+    "fn": 1075.0,
+    "mean_prob": 0.14714299142360687
+  },
+  "best_trial_threshold": {
+    "threshold": 0.12999999523162842,
+    "accuracy": 0.63,
+    "balanced_accuracy": 0.63,
+    "tp": 573.0,
+    "tn": 939.0,
+    "fp": 261.0,
+    "fn": 627.0
+  },
+  "threshold": 0.5
+}

@@ -1,0 +1,35 @@
+{
+  "domain_loss": "coral",
+  "domain_weight": 0.05,
+  "seed_weight": 0.3,
+  "cv_accuracy_mean": 0.6466666666666667,
+  "cv_accuracy_std": 0.038824972275871915,
+  "oof_threshold": 0.49000000953674316,
+  "oof_metrics": {
+    "accuracy": 0.6595833333333333,
+    "balanced_accuracy": 0.6595833333333334,
+    "tp": 624.0,
+    "tn": 959.0,
+    "fp": 241.0,
+    "fn": 576.0,
+    "mean_prob": 0.4001128077507019
+  },
+  "public_positive_count": 43,
+  "public_neutral_count": 37,
+  "args": {
+    "seed_root": null,
+    "contest_root": null,
+    "output_dir": null,
+    "refresh_cache": false,
+    "pretrain_epochs": 8,
+    "adapt_epochs": 25,
+    "batch_size": 64,
+    "lr": 0.0005,
+    "weight_decay": 0.001,
+    "domain_loss": "coral",
+    "domain_weight": 0.05,
+    "seed_weight": 0.3,
+    "folds": 5,
+    "random_seed": 2026
+  }
+}

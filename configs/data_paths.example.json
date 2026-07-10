@@ -1,0 +1,6 @@
+{
+  "competition_root": "data/competition",
+  "seed_root": "data/SEED_EEG",
+  "modma_root": "data/MODMA",
+  "output_dir": "outputs"
+}

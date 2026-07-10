@@ -1,0 +1,78 @@
+{
+  "best_method": "seed_weighted__ensemble",
+  "cv_report": "A:\\emotion-eeg-main\\SEED_train\\outputs\\sklearn_model_cv_report.xlsx",
+  "model_path": "A:\\emotion-eeg-main\\SEED_train\\outputs\\sklearn_best_model.joblib",
+  "submission_path": "A:\\emotion-eeg-main\\SEED_train\\outputs\\public_test_submission_sklearn.xlsx",
+  "threshold": 0.46000000834465027,
+  "train_metrics": {
+    "accuracy": 0.9875,
+    "balanced_accuracy": 0.9875,
+    "tp": 1196.0,
+    "tn": 1174.0,
+    "fp": 26.0,
+    "fn": 4.0,
+    "mean_prob": 0.4985367953777313
+  },
+  "public_positive_count": 36,
+  "public_neutral_count": 44,
+  "cv_top5": [
+    {
+      "method": "seed_weighted__ensemble",
+      "accuracy_mean": 0.6520833333333333,
+      "accuracy_std": 0.0380743060052022,
+      "balanced_accuracy_mean": 0.6520833333333333,
+      "balanced_accuracy_std": 0.03807430600520219,
+      "oracle_accuracy_mean": 0.6633333333333333,
+      "oracle_accuracy_std": 0.033612115457905316
+    },
+    {
+      "method": "seed_weighted__hgb",
+      "accuracy_mean": 0.6420833333333333,
+      "accuracy_std": 0.022505786293010654,
+      "balanced_accuracy_mean": 0.6420833333333333,
+      "balanced_accuracy_std": 0.022505786293010654,
+      "oracle_accuracy_mean": 0.6525000000000001,
+      "oracle_accuracy_std": 0.029107081994288315
+    },
+    {
+      "method": "seed_weighted__logreg_c0.3",
+      "accuracy_mean": 0.6329166666666667,
+      "accuracy_std": 0.03468609231377903,
+      "balanced_accuracy_mean": 0.6329166666666667,
+      "balanced_accuracy_std": 0.034686092313779046,
+      "oracle_accuracy_mean": 0.6508333333333334,
+      "oracle_accuracy_std": 0.03246258530130408
+    },
+    {
+      "method": "contest__ensemble",
+      "accuracy_mean": 0.6325000000000001,
+      "accuracy_std": 0.037285264813626075,
+      "balanced_accuracy_mean": 0.6325000000000001,
+      "balanced_accuracy_std": 0.037285264813626075,
+      "oracle_accuracy_mean": 0.6583333333333334,
+      "oracle_accuracy_std": 0.03385016001931651
+    },
+    {
+      "method": "contest__hgb",
+      "accuracy_mean": 0.6291666666666667,
+      "accuracy_std": 0.02791200209786305,
+      "balanced_accuracy_mean": 0.6291666666666667,
+      "balanced_accuracy_std": 0.027912002097863032,
+      "oracle_accuracy_mean": 0.6370833333333333,
+      "oracle_accuracy_std": 0.02523328654773297
+    }
+  ],
+  "args": {
+    "seed_root": null,
+    "contest_root": null,
+    "output_dir": null,
+    "folds": 5,
+    "seed_weight": 0.08,
+    "models": "logreg_c0.3,logreg_c1,extra_trees,hgb,ensemble",
+    "source_modes": "contest,seed_weighted",
+    "window_seconds": 1.0,
+    "segment_seconds": 10.0,
+    "refresh_cache": false,
+    "random_seed": 2026
+  }
+}

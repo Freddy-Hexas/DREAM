@@ -1,0 +1,35 @@
+{
+  "domain_loss": "mmd",
+  "domain_weight": 0.05,
+  "seed_weight": 0.3,
+  "cv_accuracy_mean": 0.6479166666666666,
+  "cv_accuracy_std": 0.033398374045586245,
+  "oof_threshold": 0.49000000953674316,
+  "oof_metrics": {
+    "accuracy": 0.6591666666666667,
+    "balanced_accuracy": 0.6591666666666667,
+    "tp": 626.0,
+    "tn": 956.0,
+    "fp": 244.0,
+    "fn": 574.0,
+    "mean_prob": 0.4017244279384613
+  },
+  "public_positive_count": 43,
+  "public_neutral_count": 37,
+  "args": {
+    "seed_root": null,
+    "contest_root": null,
+    "output_dir": null,
+    "refresh_cache": false,
+    "pretrain_epochs": 8,
+    "adapt_epochs": 25,
+    "batch_size": 64,
+    "lr": 0.0005,
+    "weight_decay": 0.001,
+    "domain_loss": "mmd",
+    "domain_weight": 0.05,
+    "seed_weight": 0.3,
+    "folds": 5,
+    "random_seed": 2026
+  }
+}

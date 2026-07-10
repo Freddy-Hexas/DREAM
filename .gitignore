@@ -1,0 +1,20 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# Large regenerated caches/checkpoints. Curated outputs used by the report are kept.
+outputs/cache_*.npz
+outputs/*.pt
+outputs/*.joblib
+outputs/*_models.joblib
+outputs/reports/**/__pycache__/
+
+# Local external datasets not included in this package.
+data/SEED_EEG/
+data/MODMA/
+
+# Local scratch files.
+tmp/
+.ipynb_checkpoints/

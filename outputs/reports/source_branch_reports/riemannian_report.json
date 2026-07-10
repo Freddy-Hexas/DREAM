@@ -1,0 +1,17 @@
+{
+  "best_model": "logreg",
+  "cv_summary": [
+    {
+      "model": "logreg",
+      "accuracy_mean": 0.6029166666666667,
+      "accuracy_std": 0.018957188610128867,
+      "balanced_accuracy_mean": 0.6029166666666667,
+      "balanced_accuracy_std": 0.018957188610128867,
+      "oracle_accuracy_mean": 0.6154166666666667,
+      "oracle_accuracy_std": 0.02065549092990909
+    }
+  ],
+  "threshold": 0.33000001311302185,
+  "public_positive_count": 40,
+  "public_neutral_count": 40
+}

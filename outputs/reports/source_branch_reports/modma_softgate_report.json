@@ -1,0 +1,96 @@
+{
+  "best": {
+    "method": "center_all",
+    "weights": "center_all",
+    "accuracy": 0.7275,
+    "balanced_accuracy": 0.7275,
+    "tp": 873.0,
+    "tn": 873.0,
+    "fp": 327.0,
+    "fn": 327.0
+  },
+  "best_weights": {
+    "center_all": 1.0
+  },
+  "best_oof_top20_metrics": {
+    "accuracy": 0.7275,
+    "balanced_accuracy": 0.7275,
+    "tp": 873.0,
+    "tn": 873.0,
+    "fp": 327.0,
+    "fn": 327.0
+  },
+  "gate_subject_accuracy_mean": 0.7166666666666666,
+  "public_positive_count": 40,
+  "public_neutral_count": 40,
+  "public_p_dep_by_user": {
+    "P_test1": 0.6423038840293884,
+    "P_test10": 0.022892877459526062,
+    "P_test2": 0.7117331624031067,
+    "P_test3": 0.5879640579223633,
+    "P_test4": 0.6281696557998657,
+    "P_test5": 0.22335407137870789,
+    "P_test6": 0.35393789410591125,
+    "P_test7": 0.3793049156665802,
+    "P_test8": 0.5561376810073853,
+    "P_test9": 0.11053779721260071
+  },
+  "outputs": {
+    "submission": "A:\\emotion-eeg-main\\SEED_train\\outputs\\public_test_submission_modma_softgate_top4.xlsx",
+    "details": "A:\\emotion-eeg-main\\SEED_train\\outputs\\public_test_prediction_details_modma_softgate_top4.xlsx",
+    "predictions": "A:\\emotion-eeg-main\\SEED_train\\outputs\\predictions_modma_softgate.npz",
+    "report": "A:\\emotion-eeg-main\\SEED_train\\outputs\\modma_softgate_report.xlsx"
+  },
+  "args": {
+    "modma_root": null,
+    "output_dir": null,
+    "folds": 5,
+    "random_seed": 2026,
+    "refresh_modma_cache": false,
+    "modma_max_segments_per_subject": 30,
+    "gate_modma_weight": 0.25,
+    "seed_weight": 0.05,
+    "soft_sweep_step": 0.1
+  },
+  "modma_meta": {
+    "source": "MODMA_128channels_resting_lanzhou_2015",
+    "n_subjects": 53,
+    "n_segments": 1590,
+    "segment_seconds": 10.0,
+    "max_segments_per_subject": 30,
+    "positive_label": "MDD",
+    "negative_label": "HC",
+    "channel_indices_1based": [
+      22,
+      9,
+      33,
+      24,
+      11,
+      124,
+      122,
+      45,
+      36,
+      6,
+      104,
+      108,
+      52,
+      42,
+      55,
+      93,
+      92,
+      58,
+      65,
+      31,
+      80,
+      96,
+      70,
+      75,
+      62,
+      83,
+      90,
+      71,
+      74,
+      82
+    ]
+  }
+}

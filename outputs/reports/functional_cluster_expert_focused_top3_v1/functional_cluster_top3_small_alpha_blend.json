@@ -1,0 +1,111 @@
+{
+  "alpha_rows": [
+    {
+      "alpha_fc_top3": 0,
+      "accuracy": 0.8125,
+      "hc_accuracy": 0.85625,
+      "dep_accuracy": 0.725
+    },
+    {
+      "alpha_fc_top3": 0.01,
+      "accuracy": 0.8125,
+      "hc_accuracy": 0.85625,
+      "dep_accuracy": 0.725
+    },
+    {
+      "alpha_fc_top3": 0.02,
+      "accuracy": 0.8125,
+      "hc_accuracy": 0.85625,
+      "dep_accuracy": 0.725
+    },
+    {
+      "alpha_fc_top3": 0.03,
+      "accuracy": 0.8125,
+      "hc_accuracy": 0.85625,
+      "dep_accuracy": 0.725
+    },
+    {
+      "alpha_fc_top3": 0.04,
+      "accuracy": 0.8125,
+      "hc_accuracy": 0.85625,
+      "dep_accuracy": 0.725
+    },
+    {
+      "alpha_fc_top3": 0.05,
+      "accuracy": 0.8125,
+      "hc_accuracy": 0.85625,
+      "dep_accuracy": 0.725
+    },
+    {
+      "alpha_fc_top3": 0.06,
+      "accuracy": 0.8125,
+      "hc_accuracy": 0.85625,
+      "dep_accuracy": 0.725
+    },
+    {
+      "alpha_fc_top3": 0.08,
+      "accuracy": 0.8125,
+      "hc_accuracy": 0.85625,
+      "dep_accuracy": 0.725
+    },
+    {
+      "alpha_fc_top3": 0.1,
+      "accuracy": 0.8125,
+      "hc_accuracy": 0.85625,
+      "dep_accuracy": 0.725
+    },
+    {
+      "alpha_fc_top3": 0.12,
+      "accuracy": 0.8125,
+      "hc_accuracy": 0.85625,
+      "dep_accuracy": 0.725
+    },
+    {
+      "alpha_fc_top3": 0.15,
+      "accuracy": 0.8125,
+      "hc_accuracy": 0.85625,
+      "dep_accuracy": 0.725
+    },
+    {
+      "alpha_fc_top3": 0.2,
+      "accuracy": 0.8166666666666667,
+      "hc_accuracy": 0.85,
+      "dep_accuracy": 0.75
+    },
+    {
+      "alpha_fc_top3": 0.25,
+      "accuracy": 0.8166666666666667,
+      "hc_accuracy": 0.85,
+      "dep_accuracy": 0.75
+    },
+    {
+      "alpha_fc_top3": 0.3,
+      "accuracy": 0.8166666666666667,
+      "hc_accuracy": 0.85,
+      "dep_accuracy": 0.75
+    },
+    {
+      "alpha_fc_top3": 0.4,
+      "accuracy": 0.8208333333333333,
+      "hc_accuracy": 0.85625,
+      "dep_accuracy": 0.75
+    },
+    {
+      "alpha_fc_top3": 0.5,
+      "accuracy": 0.8125,
+      "hc_accuracy": 0.85,
+      "dep_accuracy": 0.7375
+    }
+  ],
+  "complementarity": [
+    {
+      "base_acc": 0.8125,
+      "fc_acc": 0.75,
+      "both_correct": 336,
+      "base_wrong_fc_correct": 24,
+      "base_correct_fc_wrong": 54,
+      "both_wrong": 66,
+      "score_corr": 0.7841269834469706
+    }
+  ]
+}

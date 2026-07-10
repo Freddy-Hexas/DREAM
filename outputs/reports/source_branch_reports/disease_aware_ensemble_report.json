@@ -1,0 +1,39 @@
+{
+  "best": {
+    "score_space": "rank",
+    "method": "p_dep_soft",
+    "gate_alpha": 0.5,
+    "accuracy": 0.7483333333333333,
+    "balanced_accuracy": 0.7483333333333333,
+    "hc_accuracy": 0.79125,
+    "dep_accuracy": 0.6625,
+    "hc_weights": "0.100,0.000,0.150,0.100,0.050,0.050,0.550",
+    "dep_weights": "0.300,0.000,0.100,0.100,0.400,0.050,0.050"
+  },
+  "best_top20_metrics": {
+    "accuracy": 0.7483333333333333,
+    "balanced_accuracy": 0.7483333333333333,
+    "tp": 898.0,
+    "tn": 898.0,
+    "fp": 302.0,
+    "fn": 302.0,
+    "mean_prob": 0.5
+  },
+  "public_positive_count": 40,
+  "public_neutral_count": 40,
+  "sources": [
+    "predictions_eegnet.npz",
+    "predictions_eegnet_coral.npz",
+    "predictions_eegnet_mmd.npz",
+    "predictions_riemannian.npz",
+    "predictions_sklearn.npz",
+    "predictions_seed_pairwise_ranking.npz",
+    "predictions_modma_softgate.npz"
+  ],
+  "outputs": {
+    "submission": "A:\\emotion-eeg-main\\SEED_train\\outputs\\public_test_submission_disease_aware_ensemble_top4.xlsx",
+    "details": "A:\\emotion-eeg-main\\SEED_train\\outputs\\public_test_prediction_details_disease_aware_ensemble_top4.xlsx",
+    "predictions": "A:\\emotion-eeg-main\\SEED_train\\outputs\\predictions_disease_aware_ensemble.npz",
+    "report": "A:\\emotion-eeg-main\\SEED_train\\outputs\\disease_aware_ensemble_report.xlsx"
+  }
+}

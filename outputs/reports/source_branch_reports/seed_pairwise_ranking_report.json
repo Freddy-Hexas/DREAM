@@ -1,0 +1,15 @@
+{
+  "best": {
+    "norm_mode": "zscore",
+    "C": 0.1,
+    "pair_samples": 45000,
+    "seed_ranking_accuracy": 0.9353353353353353,
+    "contest_validation_top20_accuracy": 0.6816666666666666
+  },
+  "public_positive_count": 40,
+  "public_neutral_count": 40,
+  "outputs": {
+    "submission": "A:\\emotion-eeg-main\\SEED_train\\outputs\\public_test_submission_seed_pairwise_ranking_top4.xlsx",
+    "report": "A:\\emotion-eeg-main\\SEED_train\\outputs\\seed_pairwise_ranking_report.xlsx"
+  }
+}

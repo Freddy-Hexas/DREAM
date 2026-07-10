@@ -1,0 +1,169 @@
+{
+  "mean_seed_trial_metrics": {
+    "accuracy": 0.7016666666666667,
+    "balanced_accuracy": 0.7016666666666667,
+    "tp": 842.0,
+    "tn": 842.0,
+    "fp": 358.0,
+    "fn": 358.0,
+    "mean_prob": 0.5,
+    "hc_accuracy": 0.75125,
+    "dep_accuracy": 0.6025
+  },
+  "mean_seed_proxy_metrics": {
+    "accuracy": 0.75,
+    "balanced_accuracy": 0.75,
+    "tp": 180.0,
+    "tn": 180.0,
+    "fp": 60.0,
+    "fn": 60.0,
+    "mean_prob": 0.5,
+    "hc_accuracy": 0.78125,
+    "dep_accuracy": 0.6875
+  },
+  "seed_metrics": [
+    {
+      "seed": 2026,
+      "top_n": 3,
+      "trial_accuracy": 0.6925,
+      "trial_hc_accuracy": 0.7375,
+      "trial_dep_accuracy": 0.6025,
+      "proxy_accuracy": 0.7541666666666667,
+      "proxy_hc_accuracy": 0.8,
+      "proxy_dep_accuracy": 0.6625
+    },
+    {
+      "seed": 2031,
+      "top_n": 3,
+      "trial_accuracy": 0.6875,
+      "trial_hc_accuracy": 0.73,
+      "trial_dep_accuracy": 0.6025,
+      "proxy_accuracy": 0.725,
+      "proxy_hc_accuracy": 0.76875,
+      "proxy_dep_accuracy": 0.6375
+    },
+    {
+      "seed": 2042,
+      "top_n": 3,
+      "trial_accuracy": 0.7075,
+      "trial_hc_accuracy": 0.75625,
+      "trial_dep_accuracy": 0.61,
+      "proxy_accuracy": 0.7708333333333334,
+      "proxy_hc_accuracy": 0.80625,
+      "proxy_dep_accuracy": 0.7
+    }
+  ],
+  "selected_frequency_top20": [
+    [
+      "k4_bg_graph_summary_subject_center_logreg_c0.1_depw1",
+      7
+    ],
+    [
+      "k4_bg_graph_summary_subject_center_logreg_c0.03_depw1",
+      6
+    ],
+    [
+      "k3_bg_graph_summary_subject_center_logreg_c0.1_depw1",
+      5
+    ],
+    [
+      "k5_bg_graph_summary_subject_center_logreg_c0.1_depw1",
+      4
+    ],
+    [
+      "k5_bg_graph_summary_subject_center_logreg_c0.03_depw1",
+      4
+    ],
+    [
+      "k5_abg_graph_summary_subject_center_logreg_c0.03_depw1",
+      4
+    ],
+    [
+      "k3_bg_graph_summary_subject_center_logreg_c0.03_depw1",
+      3
+    ],
+    [
+      "k4_abg_graph_summary_subject_center_logreg_c0.03_depw1",
+      3
+    ],
+    [
+      "k5_abg_graph_summary_subject_center_logreg_c0.1_depw1",
+      2
+    ],
+    [
+      "k4_abg_graph_summary_subject_center_logreg_c0.1_depw1",
+      2
+    ],
+    [
+      "k4_abg_graph_summary_subject_center_hgb_depw1",
+      2
+    ],
+    [
+      "k5_abg_graph_summary_subject_center_hgb_depw1",
+      1
+    ],
+    [
+      "k5_bg_graph_summary_subject_center_hgb_depw1",
+      1
+    ],
+    [
+      "k4_bg_graph_summary_subject_center_hgb_depw1",
+      1
+    ]
+  ],
+  "final_source": {
+    "type": "frequent_nested_configs",
+    "selected_top_n": 3,
+    "selected_configs": [
+      "k4_bg_graph_summary_subject_center_logreg_c0.1_depw1",
+      "k4_bg_graph_summary_subject_center_logreg_c0.03_depw1",
+      "k3_bg_graph_summary_subject_center_logreg_c0.1_depw1"
+    ],
+    "selected_weights": [
+      0.3888888955116272,
+      0.3333333432674408,
+      0.2777777910232544
+    ],
+    "honest_selected_config_trial_metrics": {
+      "accuracy": 0.705,
+      "balanced_accuracy": 0.705,
+      "tp": 846.0,
+      "tn": 846.0,
+      "fp": 354.0,
+      "fn": 354.0,
+      "mean_prob": 0.5,
+      "hc_accuracy": 0.755,
+      "dep_accuracy": 0.605
+    },
+    "note": "contest_oof is mean rank of seed-wise nested OOF scores. Public weights are frequency weights from nested inner selections, not optimized on full-data self-predictions."
+  },
+  "selected_top_n": 3,
+  "public_positive_count": 40,
+  "public_neutral_count": 40,
+  "outputs": {
+    "predictions": "A:\\emotion-eeg-main\\SEED_train\\outputs\\predictions_functional_cluster_expert_focused_top3_v1.npz",
+    "report": "A:\\emotion-eeg-main\\SEED_train\\outputs\\functional_cluster_expert_focused_top3_v1\\functional_cluster_expert_focused_top3_v1_report.xlsx",
+    "submission": "A:\\emotion-eeg-main\\SEED_train\\outputs\\functional_cluster_expert_focused_top3_v1\\public_test_submission_functional_cluster_expert_focused_top3_v1_top4.xlsx",
+    "model": "A:\\emotion-eeg-main\\SEED_train\\outputs\\functional_cluster_expert_focused_top3_v1\\functional_cluster_expert_focused_top3_v1_models.joblib"
+  },
+  "args": {
+    "output_dir": null,
+    "tag": "focused_top3_v1",
+    "outer_seeds": "2026,2031,2042",
+    "folds": 5,
+    "inner_folds": 4,
+    "cluster_ks": "3,4,5",
+    "band_groups": "abg,bg",
+    "feature_types": "graph_summary",
+    "norm_modes": "subject_center",
+    "models": "logreg_c0.03,logreg_c0.1,hgb",
+    "dep_weights": "1.0",
+    "top_n_configs": "3",
+    "selected_top_n": 3,
+    "weight_step": 0.1,
+    "batch_size": 128,
+    "refresh_corr_cache": false,
+    "topk_train": 20,
+    "topk_public": 4
+  }
+}

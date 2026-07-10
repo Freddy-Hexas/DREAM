@@ -1,0 +1,29 @@
+{
+  "best": {
+    "norm_mode": "center",
+    "C": 0.03,
+    "gate_alpha": 0.0,
+    "method": "soft_hc_dep",
+    "accuracy": 0.69,
+    "balanced_accuracy": 0.69,
+    "hc_accuracy": 0.73,
+    "dep_accuracy": 0.61
+  },
+  "best_top20_metrics": {
+    "accuracy": 0.69,
+    "balanced_accuracy": 0.69,
+    "tp": 828.0,
+    "tn": 828.0,
+    "fp": 372.0,
+    "fn": 372.0,
+    "mean_prob": 1.3430913270440215e-07
+  },
+  "public_positive_count": 40,
+  "public_neutral_count": 40,
+  "outputs": {
+    "submission": "A:\\emotion-eeg-main\\SEED_train\\outputs\\public_test_submission_disease_pairwise_top4.xlsx",
+    "details": "A:\\emotion-eeg-main\\SEED_train\\outputs\\public_test_prediction_details_disease_pairwise_top4.xlsx",
+    "predictions": "A:\\emotion-eeg-main\\SEED_train\\outputs\\predictions_disease_pairwise.npz",
+    "report": "A:\\emotion-eeg-main\\SEED_train\\outputs\\disease_pairwise_ranking_report.xlsx"
+  }
+}

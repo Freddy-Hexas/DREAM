@@ -1,0 +1,38 @@
+{
+  "base_top20_metrics": {
+    "accuracy": 0.7508333333333334,
+    "balanced_accuracy": 0.7508333333333334,
+    "tp": 901.0,
+    "tn": 901.0,
+    "fp": 299.0,
+    "fn": 299.0,
+    "mean_prob": 0.5
+  },
+  "best": {
+    "config": "center__base_only__logreg_c0.1",
+    "norm_mode": "center",
+    "pair_mode": "base_only",
+    "model": "logreg_c0.1",
+    "accuracy": 0.7508333333333334,
+    "balanced_accuracy": 0.7508333333333334,
+    "hc_accuracy": 0.795,
+    "dep_accuracy": 0.6625,
+    "corr_with_base": 0.9991224287409542
+  },
+  "best_top20_metrics": {
+    "accuracy": 0.7508333333333334,
+    "balanced_accuracy": 0.7508333333333334,
+    "tp": 901.0,
+    "tn": 901.0,
+    "fp": 299.0,
+    "fn": 299.0,
+    "mean_prob": 0.5
+  },
+  "public_positive_count": 40,
+  "public_neutral_count": 40,
+  "outputs": {
+    "predictions": "A:\\emotion-eeg-main\\SEED_train\\outputs\\predictions_subject_pairwise_reranker.npz",
+    "report": "A:\\emotion-eeg-main\\SEED_train\\outputs\\subject_pairwise_reranker\\subject_pairwise_reranker_report.xlsx",
+    "submission": "A:\\emotion-eeg-main\\SEED_train\\outputs\\subject_pairwise_reranker\\public_test_submission_subject_pairwise_reranker_top4.xlsx"
+  }
+}

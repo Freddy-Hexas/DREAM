@@ -1,0 +1,95 @@
+{
+  "nested_mean_rank_metrics": {
+    "accuracy": 0.825,
+    "balanced_accuracy": 0.825,
+    "tp": 198.0,
+    "tn": 198.0,
+    "fp": 42.0,
+    "fn": 42.0,
+    "mean_prob": 0.5,
+    "hc_accuracy": 0.8625,
+    "dep_accuracy": 0.75
+  },
+  "seed_metrics": [
+    {
+      "seed": 2026,
+      "accuracy": 0.825,
+      "balanced_accuracy": 0.825,
+      "tp": 198.0,
+      "tn": 198.0,
+      "fp": 42.0,
+      "fn": 42.0,
+      "mean_prob": 0.5,
+      "hc_accuracy": 0.8625,
+      "dep_accuracy": 0.75
+    },
+    {
+      "seed": 2031,
+      "accuracy": 0.825,
+      "balanced_accuracy": 0.825,
+      "tp": 198.0,
+      "tn": 198.0,
+      "fp": 42.0,
+      "fn": 42.0,
+      "mean_prob": 0.5,
+      "hc_accuracy": 0.8625,
+      "dep_accuracy": 0.75
+    },
+    {
+      "seed": 2042,
+      "accuracy": 0.825,
+      "balanced_accuracy": 0.825,
+      "tp": 198.0,
+      "tn": 198.0,
+      "fp": 42.0,
+      "fn": 42.0,
+      "mean_prob": 0.5,
+      "hc_accuracy": 0.8625,
+      "dep_accuracy": 0.75
+    }
+  ],
+  "selected_frequency": [
+    [
+      "standard:dep_split_t0.35_low0.5_high0.2",
+      12
+    ],
+    [
+      "standard:global_a0.35",
+      3
+    ]
+  ],
+  "frequent_config": "standard:dep_split_t0.35_low0.5_high0.2",
+  "frequent_count": 12,
+  "frequent_full_proxy_metrics": {
+    "accuracy": 0.8291666666666667,
+    "balanced_accuracy": 0.8291666666666667,
+    "tp": 199.0,
+    "tn": 199.0,
+    "fp": 41.0,
+    "fn": 41.0,
+    "mean_prob": 0.5,
+    "hc_accuracy": 0.86875,
+    "dep_accuracy": 0.75
+  },
+  "public_positive_count": 40,
+  "public_neutral_count": 40,
+  "outputs": {
+    "predictions": "A:\\emotion-eeg-main\\SEED_train\\outputs\\predictions_dep_aware_alpha_gate_dep_standard_confirm_v2.npz",
+    "submission": "A:\\emotion-eeg-main\\SEED_train\\outputs\\dep_aware_alpha_gate_dep_standard_confirm_v2\\public_test_submission_dep_aware_alpha_gate_dep_standard_confirm_v2_top4.xlsx",
+    "details": "A:\\emotion-eeg-main\\SEED_train\\outputs\\dep_aware_alpha_gate_dep_standard_confirm_v2\\public_test_prediction_details_dep_aware_alpha_gate_dep_standard_confirm_v2_top4.xlsx",
+    "folds": "A:\\emotion-eeg-main\\SEED_train\\outputs\\dep_aware_alpha_gate_dep_standard_confirm_v2\\dep_aware_alpha_gate_dep_standard_confirm_v2_folds.xlsx"
+  },
+  "args": {
+    "output_dir": null,
+    "tag": "dep_standard_confirm_v2",
+    "base_source": "predictions_weighted_offset_source_ensemble_main_w0134.npz",
+    "branches": "standard=predictions_functional_cluster_expert_focused_top3_v1.npz",
+    "disease_source": "predictions_modma_softgate.npz",
+    "outer_seeds": "2026,2031,2042",
+    "folds": 5,
+    "alpha_grid": "0.2,0.35,0.5",
+    "dep_thresholds": "0.35",
+    "disagree_thresholds": "0.25",
+    "topk": 4
+  }
+}

@@ -1,0 +1,232 @@
+{
+  "fixed_final_chunk_metrics": {
+    "accuracy": 0.7508333333333334,
+    "balanced_accuracy": 0.7508333333333334,
+    "tp": 901.0,
+    "tn": 901.0,
+    "fp": 299.0,
+    "fn": 299.0,
+    "mean_prob": 0.5,
+    "hc_accuracy": 0.795,
+    "dep_accuracy": 0.6625
+  },
+  "supcon_mean_metrics": {
+    "accuracy": 0.7133333333333334,
+    "balanced_accuracy": 0.7133333333333334,
+    "tp": 856.0,
+    "tn": 856.0,
+    "fp": 344.0,
+    "fn": 344.0,
+    "mean_prob": 0.4910036325454712,
+    "hc_accuracy": 0.7625,
+    "dep_accuracy": 0.615
+  },
+  "video_metrics": [
+    {
+      "variant": "supcon_mlp_mean",
+      "agg": "mean",
+      "accuracy": 0.8041666666666667,
+      "balanced_accuracy": 0.8041666666666667,
+      "tp": 193.0,
+      "tn": 193.0,
+      "fp": 47.0,
+      "fn": 47.0,
+      "mean_prob": 0.5,
+      "hc_accuracy": 0.85,
+      "dep_accuracy": 0.7125
+    },
+    {
+      "variant": "fixed_final",
+      "agg": "mean",
+      "accuracy": 0.775,
+      "balanced_accuracy": 0.775,
+      "tp": 186.0,
+      "tn": 186.0,
+      "fp": 54.0,
+      "fn": 54.0,
+      "mean_prob": 0.5,
+      "hc_accuracy": 0.81875,
+      "dep_accuracy": 0.6875
+    },
+    {
+      "variant": "supcon_mlp_mean",
+      "agg": "median",
+      "accuracy": 0.7833333333333333,
+      "balanced_accuracy": 0.7833333333333333,
+      "tp": 188.0,
+      "tn": 188.0,
+      "fp": 52.0,
+      "fn": 52.0,
+      "mean_prob": 0.5,
+      "hc_accuracy": 0.825,
+      "dep_accuracy": 0.7
+    },
+    {
+      "variant": "fixed_final",
+      "agg": "median",
+      "accuracy": 0.7875,
+      "balanced_accuracy": 0.7875,
+      "tp": 189.0,
+      "tn": 189.0,
+      "fp": 51.0,
+      "fn": 51.0,
+      "mean_prob": 0.5,
+      "hc_accuracy": 0.81875,
+      "dep_accuracy": 0.725
+    },
+    {
+      "variant": "supcon_mlp_mean",
+      "agg": "q75",
+      "accuracy": 0.7833333333333333,
+      "balanced_accuracy": 0.7833333333333333,
+      "tp": 188.0,
+      "tn": 188.0,
+      "fp": 52.0,
+      "fn": 52.0,
+      "mean_prob": 0.5,
+      "hc_accuracy": 0.85,
+      "dep_accuracy": 0.65
+    },
+    {
+      "variant": "fixed_final",
+      "agg": "q75",
+      "accuracy": 0.775,
+      "balanced_accuracy": 0.775,
+      "tp": 186.0,
+      "tn": 186.0,
+      "fp": 54.0,
+      "fn": 54.0,
+      "mean_prob": 0.5,
+      "hc_accuracy": 0.83125,
+      "dep_accuracy": 0.6625
+    }
+  ],
+  "offset_proxy_metrics": {
+    "supcon_mlp_mean": {
+      "offset_accuracy_mean": 0.7283333333333333,
+      "offset_accuracy_min": 0.7083333333333334,
+      "offset_hc_mean": 0.7750000000000001,
+      "offset_dep_mean": 0.635
+    },
+    "fixed_final": {
+      "offset_accuracy_mean": 0.7408333333333333,
+      "offset_accuracy_min": 0.7208333333333333,
+      "offset_hc_mean": 0.78125,
+      "offset_dep_mean": 0.6599999999999999
+    }
+  },
+  "best_blend_with_final": [
+    {
+      "alpha": 0.0,
+      "accuracy": 0.7508333333333334,
+      "balanced_accuracy": 0.7508333333333334,
+      "tp": 901.0,
+      "tn": 901.0,
+      "fp": 299.0,
+      "fn": 299.0,
+      "mean_prob": 0.5,
+      "hc_accuracy": 0.795,
+      "dep_accuracy": 0.6625
+    },
+    {
+      "alpha": 0.05000000074505806,
+      "accuracy": 0.7508333333333334,
+      "balanced_accuracy": 0.7508333333333334,
+      "tp": 901.0,
+      "tn": 901.0,
+      "fp": 299.0,
+      "fn": 299.0,
+      "mean_prob": 0.5,
+      "hc_accuracy": 0.795,
+      "dep_accuracy": 0.6625
+    },
+    {
+      "alpha": 0.10000000149011612,
+      "accuracy": 0.7491666666666666,
+      "balanced_accuracy": 0.7491666666666666,
+      "tp": 899.0,
+      "tn": 899.0,
+      "fp": 301.0,
+      "fn": 301.0,
+      "mean_prob": 0.5,
+      "hc_accuracy": 0.7925,
+      "dep_accuracy": 0.6625
+    },
+    {
+      "alpha": 0.15000000596046448,
+      "accuracy": 0.7475,
+      "balanced_accuracy": 0.7475,
+      "tp": 897.0,
+      "tn": 897.0,
+      "fp": 303.0,
+      "fn": 303.0,
+      "mean_prob": 0.5,
+      "hc_accuracy": 0.79375,
+      "dep_accuracy": 0.655
+    },
+    {
+      "alpha": 0.20000000298023224,
+      "accuracy": 0.7466666666666667,
+      "balanced_accuracy": 0.7466666666666667,
+      "tp": 896.0,
+      "tn": 896.0,
+      "fp": 304.0,
+      "fn": 304.0,
+      "mean_prob": 0.5,
+      "hc_accuracy": 0.7925,
+      "dep_accuracy": 0.655
+    },
+    {
+      "alpha": 0.25,
+      "accuracy": 0.745,
+      "balanced_accuracy": 0.745,
+      "tp": 894.0,
+      "tn": 894.0,
+      "fp": 306.0,
+      "fn": 306.0,
+      "mean_prob": 0.5,
+      "hc_accuracy": 0.79,
+      "dep_accuracy": 0.655
+    },
+    {
+      "alpha": 0.30000001192092896,
+      "accuracy": 0.7441666666666666,
+      "balanced_accuracy": 0.7441666666666666,
+      "tp": 893.0,
+      "tn": 893.0,
+      "fp": 307.0,
+      "fn": 307.0,
+      "mean_prob": 0.5,
+      "hc_accuracy": 0.79,
+      "dep_accuracy": 0.6525
+    }
+  ],
+  "public_positive_count": 40,
+  "public_neutral_count": 40,
+  "full_public_epochs": 5,
+  "outputs": {
+    "predictions": "A:\\emotion-eeg-main\\SEED_train\\outputs\\predictions_supcon_mlp_main_h96.npz",
+    "report": "A:\\emotion-eeg-main\\SEED_train\\outputs\\supcon_mlp_main_h96\\supcon_mlp_main_h96_report.xlsx",
+    "submission": "A:\\emotion-eeg-main\\SEED_train\\outputs\\supcon_mlp_main_h96\\public_test_submission_supcon_mlp_main_h96_top4.xlsx"
+  },
+  "args": {
+    "output_dir": null,
+    "tag": "main_h96",
+    "outer_seeds": "2026,2031,2042",
+    "folds": 5,
+    "epochs": 100,
+    "patience": 18,
+    "batch_size": 256,
+    "hidden_dim": 96,
+    "embed_dim": 24,
+    "dropout": 0.35,
+    "lr": 0.001,
+    "weight_decay": 0.002,
+    "supcon_weight": 0.15,
+    "temperature": 0.15,
+    "norm_mode": "subject_center",
+    "topk_train": 20,
+    "topk_public": 4,
+    "torch_threads": 4
+  }
+}

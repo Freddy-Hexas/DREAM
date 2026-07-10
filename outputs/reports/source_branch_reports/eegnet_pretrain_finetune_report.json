@@ -1,0 +1,41 @@
+{
+  "device": "cuda",
+  "seed_metrics": {
+    "accuracy": 0.7532532532532532,
+    "balanced_accuracy": 0.7490794888455707,
+    "tp": 927.0,
+    "tn": 578.0,
+    "fp": 394.0,
+    "fn": 99.0,
+    "mean_prob": 0.6695700883865356
+  },
+  "seed_best_accuracy": 0.7527527527527528,
+  "contest_cv_accuracy_mean": 0.6395833333333333,
+  "contest_cv_accuracy_std": 0.034485302827597576,
+  "contest_oof_threshold": 0.5,
+  "contest_oof_metrics": {
+    "accuracy": 0.6429166666666667,
+    "balanced_accuracy": 0.6429166666666667,
+    "tp": 826.0,
+    "tn": 717.0,
+    "fp": 483.0,
+    "fn": 374.0,
+    "mean_prob": 0.5275027751922607
+  },
+  "public_positive_count": 51,
+  "public_neutral_count": 29,
+  "args": {
+    "seed_root": null,
+    "contest_root": null,
+    "output_dir": null,
+    "refresh_cache": false,
+    "seed_epochs": 10,
+    "finetune_epochs": 25,
+    "batch_size": 64,
+    "lr_seed": 0.001,
+    "lr_finetune": 0.0003,
+    "weight_decay": 0.001,
+    "folds": 5,
+    "random_seed": 2026
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "allow_transductive_subject_stats": false,
+  "candidates": [
+    {
+      "active_dilations": [
+        1,
+        2,
+        4,
+        8,
+        1,
+        2,
+        4,
+        8
+      ],
+      "backbone": "spatialtcn",
+      "blocks": 2,
+      "blocks_semantics": "complete_dilation_cycles",
+      "dilation_cycle": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "dropout": 0.4,
+      "ea_mode": "none",
+      "ea_shrinkage": 0.0,
+      "ea_trace_normalize": true,
+      "eigenvalue_floor": 1e-06,
+      "hidden_channels": 48,
+      "lambda_rank": 0.0,
+      "loss_mode": "ce",
+      "pooling": "mean",
+      "rank_start": "epoch1",
+      "sampling_rate": 125,
+      "temperature": 1.0
+    }
+  ],
+  "experiment_version": "strict-neural-v1",
+  "lr": 0.001,
+  "max_epochs": 60,
+  "patience": 12,
+  "weight_decay": 0.001
+}

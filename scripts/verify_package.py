@@ -64,7 +64,8 @@ def verify_final_submission() -> None:
         raise AssertionError("Total positive labels must be 40")
 
 
-def verify_report_metrics() -> None:
+def verify_legacy_descriptive_report_metrics() -> None:
+    """Verify retained report bytes, not a strict nested-CV baseline."""
     summary_path = require("outputs/final/boundary_window_reranker_depgate_pair45_std_confirm_v1_summary.json")
     summary = json.loads(summary_path.read_text(encoding="utf-8"))
     metrics = summary["frequent_full_proxy_metrics"]
@@ -101,9 +102,9 @@ def main() -> None:
     verify_competition_data()
     verify_external_data_not_copied()
     verify_final_submission()
-    verify_report_metrics()
+    verify_legacy_descriptive_report_metrics()
     verify_required_artifacts()
-    print("DREAM package verification passed.")
+    print("DREAM legacy package verification passed (0.8333 is descriptive, not strict A0).")
 
 
 if __name__ == "__main__":

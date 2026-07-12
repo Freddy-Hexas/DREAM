@@ -24,8 +24,8 @@ candidate = standard functional cluster residual score
 | 方法 | proxy accuracy | HC | DEP | 备注 |
 |---|---:|---:|---:|---|
 | DEP-aware alpha gate | 0.8292 | 0.8688 | 0.7500 | 上一版 base |
-| pair45 fixed boundary rule | 0.8333 | 0.8750 | 0.7500 | 当前最佳 OOF proxy |
-| pair45 nested selector | 0.8292 | 0.8688 | 0.7500 | 严格 nested 下保持不降 |
+| pair45 fixed boundary rule | 0.8333 | 0.8750 | 0.7500 | legacy/descriptive frequent-config full-proxy |
+| pair45 nested selector | 0.8292 | 0.8688 | 0.7500 | fold-wise selector；上游 base 仍含 full-proxy provenance，不能作为新 strict A0 |
 | pair-swap classifier | 0.8292 | 0.8688 | 0.7500 | 低容量模型学到不交换 |
 
 ## 诊断
@@ -55,4 +55,4 @@ candidate = standard functional cluster residual score
 
 ## 结论
 
-Boundary-only 方法找到了当前最高的 OOF proxy：0.8333。它的优势来自极少量边界交换，不是大规模重排；严格 nested selector 没有超过 0.8292，因此正式表述时应区分“固定频繁规则 OOF proxy 0.8333”和“nested selector 0.8292”。
+Boundary-only 方法得到的历史最高分 0.8333 是 frequent-config full-proxy descriptive 结果，不是 OOF。它的优势来自极少量边界交换，不是大规模重排。fold-wise selector 为 0.8292，但其输入 base 读取了上游 artifact 的非 nested `proxy_oof`，因此同样不能升级为新的 strict A0；严格基线必须由新 pipeline 重算。

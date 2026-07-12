@@ -1,0 +1,3 @@
+# Strict neural experiment
+
+All reported accuracies are local public-matched proxy evidence, not hidden-test evidence. Outer labels were unavailable to fit/predict callbacks. SpatialTCN blocks count complete [1,2,4,8] dilation cycles. EA-8 uses unlabeled statistics from each proxy subject's eight trials; EA-40 remains diagnostic. Public EA requires the explicit transductive flag. Every inner, outer, and full-refit model was independently initialized from the same source-only SJTU SEED checkpoint SHA256 `d00c5598b0ffd742ac5ffc1a44d644dd463c62cfde83e03eef5f7f13547bc842`; competition outer labels were not used to create that checkpoint.

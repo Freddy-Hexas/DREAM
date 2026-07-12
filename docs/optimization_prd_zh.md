@@ -5,9 +5,11 @@
 范围：只规划优化与实验，不包含代码实现。  
 核心约束：只能在赛事方已给出的完整数据集上做本地验证；公开测试集和隐藏测试集没有真实标签，无法直接知道正确或错误。
 
+> 验证口径修正（2026-07-11）：下文 `0.8333` 是历史 frequent-config full-proxy descriptive 分数，不是严格 nested-CV A0。新的 A0 必须按 `docs/strict_validation_audit.md` 重算；本旧路线中的所有提升目标均应相对重算后的 A0，而不是相对 `0.8333`。
+
 ## 1. 背景与核心判断
 
-当前最终报告方案在本地 public-like subject-wise proxy 上达到：
+历史最终报告方案记录了以下本地 public-like subject-wise proxy 结果：
 
 | 阶段 | Overall ACC | HC ACC | DEP ACC |
 |---|---:|---:|---:|
@@ -54,11 +56,11 @@
 - 任何模型选择不得使用公开测试或隐藏测试真实标签。
 - 不允许同一被试同时出现在训练折和验证折。
 
-期望目标：
+期望目标（严格 A0 重算后）：
 
-- public-like subject-wise proxy 平均 ACC 高于 0.8333。
+- strict single-offset public-matched 平均 ACC 高于新重算的 A0。
 - 5 个随机种子中至少 3 个种子较 A0 baseline 提升。
-- DEP ACC 不低于当前 0.7500，优先追求 DEP 提升。
+- DEP ACC 不低于严格 A0 的 DEP ACC，优先追求 DEP 提升。
 - 新模块的平均提升优先于单次最高分。
 
 建议保留门槛：

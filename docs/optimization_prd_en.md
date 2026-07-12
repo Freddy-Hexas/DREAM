@@ -5,9 +5,11 @@ Date: 2026-07-10
 Scope: planning only. No implementation code is included.  
 Core constraint: evaluation can only be performed on the competition data available locally. The public test set and hidden/private test set have no visible labels, so their correctness cannot be measured locally.
 
+> Validation correction (2026-07-11): the `0.8333` result below is a legacy/descriptive frequent-configuration full-proxy score, not a strict nested-CV A0. The new A0 must be recomputed with the protocol in `docs/strict_validation_audit.md`; all targets in this older roadmap are relative to that recomputed A0, not to `0.8333`.
+
 ## 1. Background And Key Judgment
 
-The current final-report solution reaches the following local public-like subject-wise proxy results:
+The historical final-report solution recorded the following local public-like subject-wise proxy results:
 
 | Stage | Overall ACC | HC ACC | DEP ACC |
 |---|---:|---:|---:|
@@ -54,11 +56,11 @@ Hard requirements:
 - Model selection must not use public-test or hidden-test labels.
 - No subject may appear in both train and validation folds.
 
-Desired targets:
+Desired targets (after strict A0 is recomputed):
 
-- Mean public-like subject-wise proxy ACC higher than 0.8333.
+- Mean strict single-offset public-matched ACC higher than the newly recomputed A0.
 - Improvement in at least 3 out of 5 random seeds.
-- DEP ACC no lower than the current 0.7500, with DEP improvement preferred.
+- DEP ACC no lower than strict A0 DEP ACC, with DEP improvement preferred.
 - Mean improvement matters more than a single best run.
 
 Recommended retention thresholds:

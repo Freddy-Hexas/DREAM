@@ -78,6 +78,171 @@ class EEGNet(nn.Module):
         return logits
 
 
+def _group_norm_groups(channels: int, max_groups: int = 8) -> int:
+    """Return the largest small GroupNorm divisor for ``channels``."""
+    for groups in range(min(max_groups, channels), 0, -1):
+        if channels % groups == 0:
+            return groups
+    return 1
+
+
+class SeparableDilatedResidualBlock(nn.Module):
+    """Compact depthwise-separable temporal residual block."""
+
+    def __init__(
+        self,
+        channels: int,
+        *,
+        dilation: int,
+        kernel_size: int = 7,
+        dropout: float = 0.4,
+    ) -> None:
+        super().__init__()
+        if dilation < 1:
+            raise ValueError("dilation must be positive")
+        if kernel_size < 3 or kernel_size % 2 == 0:
+            raise ValueError("kernel_size must be an odd integer >= 3")
+        padding = dilation * (kernel_size - 1) // 2
+        groups = _group_norm_groups(channels)
+        self.block = nn.Sequential(
+            nn.GroupNorm(groups, channels),
+            nn.GELU(),
+            nn.Conv1d(
+                channels,
+                channels,
+                kernel_size=kernel_size,
+                padding=padding,
+                dilation=dilation,
+                groups=channels,
+                bias=False,
+            ),
+            nn.Conv1d(channels, channels, kernel_size=1, bias=False),
+            nn.GroupNorm(groups, channels),
+            nn.GELU(),
+            nn.Dropout(dropout),
+        )
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        return x + self.block(x)
+
+
+class SpatialTCN(nn.Module):
+    """Compact in-repository spatial/dilated-TCN EEG backbone.
+
+    The model accepts either ``(batch, channels, time)`` or the legacy EEGNet
+    layout ``(batch, 1, channels, time)``.  It is intentionally an
+    in-repository architecture, not an exact implementation of an external
+    FMENet paper. ``blocks`` counts complete dilation cycles, so ``blocks=2``
+    applies ``[1, 2, 4, 8, 1, 2, 4, 8]``.
+    """
+
+    def __init__(
+        self,
+        *,
+        n_channels: int = 30,
+        n_classes: int = 2,
+        hidden_channels: int = 48,
+        blocks: int | None = None,
+        dilations: tuple[int, ...] = (1, 2, 4, 8),
+        temporal_kernel: int = 7,
+        dropout: float = 0.4,
+        pooling: str = "mean+attention",
+    ) -> None:
+        super().__init__()
+        if n_channels < 1 or hidden_channels < 1 or n_classes < 1:
+            raise ValueError("channel and class counts must be positive")
+        if not dilations:
+            raise ValueError("at least one dilation is required")
+        if blocks is not None:
+            if blocks < 1:
+                raise ValueError("blocks must be a positive number of complete dilation cycles")
+            # ``blocks`` is a macro-stack count: every stack retains the full
+            # [1, 2, 4, 8] schedule rather than truncating it.
+            dilations = dilations * int(blocks)
+        pooling_aliases = {
+            "mean": "mean",
+            "attention": "attention",
+            "mean+attention": "mean+attention",
+            "mean_attention": "mean+attention",
+        }
+        if pooling not in pooling_aliases:
+            raise ValueError("pooling must be mean, attention, or mean+attention")
+        self.n_channels = int(n_channels)
+        self.pooling = pooling_aliases[pooling]
+
+        # A 1x1 Conv1d mixes all EEG channels independently at every time
+        # point and is the learnable spatial mixer.
+        self.channel_mixer = nn.Conv1d(n_channels, hidden_channels, kernel_size=1, bias=False)
+        norm_groups = _group_norm_groups(hidden_channels)
+        self.temporal_stem = nn.Sequential(
+            nn.GroupNorm(norm_groups, hidden_channels),
+            nn.GELU(),
+            nn.Conv1d(
+                hidden_channels,
+                hidden_channels,
+                kernel_size=15,
+                stride=2,
+                padding=7,
+                groups=hidden_channels,
+                bias=False,
+            ),
+            nn.Conv1d(hidden_channels, hidden_channels, kernel_size=1, bias=False),
+            nn.GroupNorm(norm_groups, hidden_channels),
+            nn.GELU(),
+        )
+        self.temporal_blocks = nn.Sequential(
+            *[
+                SeparableDilatedResidualBlock(
+                    hidden_channels,
+                    dilation=int(dilation),
+                    kernel_size=temporal_kernel,
+                    dropout=dropout,
+                )
+                for dilation in dilations
+            ]
+        )
+        self.attention = (
+            nn.Conv1d(hidden_channels, 1, kernel_size=1)
+            if self.pooling in {"attention", "mean+attention"}
+            else None
+        )
+        embedding_dim = hidden_channels * (2 if self.pooling == "mean+attention" else 1)
+        self.embedding_norm = nn.LayerNorm(embedding_dim)
+        self.classifier = nn.Linear(embedding_dim, n_classes)
+
+    def features(self, x: torch.Tensor) -> torch.Tensor:
+        if x.ndim == 4:
+            if x.shape[1] != 1:
+                raise ValueError(f"expected singleton EEGNet input dimension, got {tuple(x.shape)}")
+            x = x[:, 0]
+        if x.ndim != 3:
+            raise ValueError(f"expected (batch, channels, time), got {tuple(x.shape)}")
+        if x.shape[1] != self.n_channels:
+            raise ValueError(f"expected {self.n_channels} channels, got {x.shape[1]}")
+        x = self.channel_mixer(x)
+        x = self.temporal_stem(x)
+        return self.temporal_blocks(x)
+
+    def embedding(self, x: torch.Tensor) -> torch.Tensor:
+        features = self.features(x)
+        mean_pool = features.mean(dim=-1)
+        if self.pooling == "mean":
+            pooled = mean_pool
+        else:
+            assert self.attention is not None
+            weights = torch.softmax(self.attention(features), dim=-1)
+            attention_pool = torch.sum(features * weights, dim=-1)
+            pooled = attention_pool if self.pooling == "attention" else torch.cat([mean_pool, attention_pool], dim=1)
+        return self.embedding_norm(pooled)
+
+    def forward(self, x: torch.Tensor, *, return_embedding: bool = False):
+        emb = self.embedding(x)
+        logits = self.classifier(emb)
+        if return_embedding:
+            return logits, emb
+        return logits
+
+
 @dataclass
 class TrainResult:
     best_state: dict[str, torch.Tensor]
@@ -212,4 +377,3 @@ def coral_loss(source: torch.Tensor, target: torch.Tensor) -> torch.Tensor:
 
 def mmd_loss(source: torch.Tensor, target: torch.Tensor) -> torch.Tensor:
     return torch.mean((source.mean(dim=0) - target.mean(dim=0)) ** 2)
-

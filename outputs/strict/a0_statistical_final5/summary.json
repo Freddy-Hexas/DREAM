@@ -1,0 +1,68 @@
+{
+  "descriptive_full_refit_metrics": {
+    "available": false,
+    "reason": "Full-refit train labels are not scored as OOF evidence",
+    "recipe_source": "nested_selection_frequency_only",
+    "selected_config": {
+      "class_weight": "balanced",
+      "ea_eigenvalue_floor": 1e-06,
+      "ea_mode": "none",
+      "ea_shrinkage": 0.0,
+      "ea_trace_normalize": true,
+      "max_features": "sqrt",
+      "min_samples_leaf": 2,
+      "model": "extra_trees",
+      "n_estimators": 300
+    },
+    "selection_frequency": {
+      "{\"C\":0.1,\"class_weight\":\"balanced\",\"ea_eigenvalue_floor\":1e-06,\"ea_mode\":\"none\",\"ea_shrinkage\":0.0,\"ea_trace_normalize\":true,\"model\":\"logreg\"}": 6,
+      "{\"class_weight\":\"balanced\",\"ea_eigenvalue_floor\":1e-06,\"ea_mode\":\"none\",\"ea_shrinkage\":0.0,\"ea_trace_normalize\":true,\"max_features\":\"sqrt\",\"min_samples_leaf\":2,\"model\":\"extra_trees\",\"n_estimators\":300}": 19
+    }
+  },
+  "public_unlabeled_diagnostics": {
+    "accuracy_available": false,
+    "positives_per_user": 4,
+    "rows": 80,
+    "score_mean": 0.49996528029441833,
+    "score_std": 0.14546725153923035,
+    "selected_refit_config": {
+      "class_weight": "balanced",
+      "ea_eigenvalue_floor": 1e-06,
+      "ea_mode": "none",
+      "ea_shrinkage": 0.0,
+      "ea_trace_normalize": true,
+      "max_features": "sqrt",
+      "min_samples_leaf": 2,
+      "model": "extra_trees",
+      "n_estimators": 300
+    },
+    "total_positives": 40,
+    "trials_per_user": 8,
+    "users": 10
+  },
+  "strict_nested_metrics": {
+    "accuracy_mean": 0.6763333333333333,
+    "accuracy_min": 0.6375,
+    "baseline_comparison": null,
+    "baseline_status": "not_applicable",
+    "correctly_ordered_pairs": 17485,
+    "dep_accuracy_mean": 0.5935,
+    "dep_accuracy_min": 0.5375,
+    "hc_accuracy_mean": 0.7177499999999999,
+    "hc_accuracy_min": 0.6875,
+    "pair_order_accuracy_mean": 0.7285416666666666,
+    "per_offset_accuracy": {
+      "0": 0.6741666666666666,
+      "1": 0.6591666666666666,
+      "2": 0.6925000000000001,
+      "3": 0.6791666666666666,
+      "4": 0.6766666666666665
+    },
+    "positive_negative_pairs": 24000,
+    "rank4_rank5_margin_mean": 0.05905763485189527,
+    "rank4_rank5_margin_min": 0.0,
+    "run_count": 5,
+    "selection_metric": "five_offset_mean_top4_accuracy",
+    "selection_scope": "inner_oof_within_outer_train_only"
+  }
+}

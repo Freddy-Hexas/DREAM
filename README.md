@@ -2,7 +2,7 @@
 
 本仓库整理自最终参赛报告 `docs/report/报告提交.pdf`，用于复现和说明第十一届全国大学生生物医学工程创新设计竞赛赛题四“基于脑电数据的情绪识别算法”的最终方案。仓库中包含报告实际用到的方法代码、赛事方数据集、关键中间预测、实验结果和最终提交文件。
 
-重要说明：SEED 和 MODMA 原始数据集没有移入本仓库；`data/competition/` 中仅包含赛事方数据集。报告中的 0.8333 是在赛题训练集上构造的 public-like subject-wise proxy 本地验证准确率，不是官方隐藏测试集分数。
+重要说明：SEED 和 MODMA 原始数据集没有移入本仓库；`data/competition/` 中仅包含赛事方数据集。报告中的 0.8333 是在赛题训练集上得到的历史 full-proxy descriptive 分数：其频繁配置由各 fold 选择结果汇总后又重放到完整有标签 proxy，因此既不是严格 nested-CV 基线，也不是官方隐藏测试集分数。严格验证审计见 `docs/strict_validation_audit.md`。
 
 ## 仓库结构
 
@@ -68,9 +68,9 @@ DREAM/
 - `scripts/run_dep_aware_alpha_gate.py`：疾病状态感知残差融合。
 - `scripts/run_boundary_window_reranker.py`：第 4/第 5 位边界重排。
 
-## 最终结果
+## 历史报告结果（legacy/descriptive）
 
-报告采用的阶段式消融结果如下：
+报告采用的阶段式消融结果如下。表中数值保留用于复现历史报告，不应用作新实验的 strict A0：
 
 | 阶段 | 总体准确率 | HC | DEP |
 |---|---:|---:|---:|
@@ -79,7 +79,7 @@ DREAM/
 | 加入疾病状态感知融合 | 0.8292 | 0.8688 | 0.7500 |
 | 加入第 4/第 5 位边界重排 | 0.8333 | 0.8750 | 0.7500 |
 
-最终采用文件：
+历史最终采用文件（保留且不会被 strict runner 覆盖）：
 
 ```text
 outputs/final/public_test_submission_boundary_window_reranker_depgate_pair45_std_confirm_v1_top4.xlsx

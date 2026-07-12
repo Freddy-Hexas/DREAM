@@ -11,6 +11,18 @@ outputs/*.joblib
 outputs/*_models.joblib
 outputs/reports/**/__pycache__/
 
+# Strict experiment evidence keeps lightweight JSON/Markdown summaries only.
+# Raw caches, checkpoints, logs, predictions, and spreadsheets are regenerated.
+outputs/strict/pretraining/
+outputs/strict/logs/
+outputs/strict/**/*.npz
+outputs/strict/**/*.xlsx
+outputs/strict/**/*.pt
+outputs/strict/**/*.ckpt
+outputs/strict/**/*.joblib
+outputs/strict/**/*.log
+outputs/strict/**/split_manifest.json
+
 # Local external datasets not included in this package.
 data/SEED_EEG/
 data/MODMA/

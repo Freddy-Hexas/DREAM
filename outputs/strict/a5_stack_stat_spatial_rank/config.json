@@ -1,0 +1,18 @@
+{
+  "artifact_paths": [
+    "/data/luxk/DREAM/outputs/strict/a1_statistical_ea8_screen/strict_oof_predictions.npz",
+    "/data/luxk/DREAM/outputs/strict/a4_spatialtcn_mean250_rank_screen/strict_oof_predictions.npz"
+  ],
+  "baseline_artifact": "/data/luxk/DREAM/outputs/strict/a4_spatialtcn_mean250_rank_screen/strict_oof_predictions.npz",
+  "experiment_id": "a5_stack_stat_spatial_rank",
+  "grid_step": 0.05,
+  "manifest": "/data/luxk/DREAM/outputs/strict/manifests/screening.json",
+  "manifest_fingerprint": "c192d73fb07d2446d1d9543794d1fc5a139aa1f9618c3793f12e919d1250c23e",
+  "min_coordinate_step": 0.0125,
+  "model_names": [
+    "statistical_ea8",
+    "spatialtcn_rank"
+  ],
+  "selection_scope": "parent_outer_fold_inner_oof_only",
+  "stacker_method": "coordinate"
+}
